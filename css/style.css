@@ -1,0 +1,464 @@
+/* Orivelle advertorial — standalone styles.
+   Ported from Elementor framework CSS + page-specific post-9209.css.
+   Scoped under .orivelle-page / .elementor-9209. Fonts are self-hosted
+   @font-face aliases (Lato / Source Sans Pro→Source Sans 3 / Roboto). */
+
+/* --- Minimal reset (standalone page has no Tailwind preflight) --- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: #ffffff; }
+figure { margin: 0; }
+/* =====================================================================
+   Orivelle (lifegadgetnews.com/orivelle-260731-en-s4)
+   WordPress + Astra + Elementor canvas advertorial. The article body is
+   rendered verbatim via dangerouslySetInnerHTML (src/app/orivelle/
+   article-html.ts). CSS is the ported Elementor framework + page-specific
+   post-9209.css, all scoped under .orivelle-page. Fonts are self-hosted
+   @font-face aliases so the ported CSS resolves "Lato"/"Source Sans Pro"/
+   "Roboto" to local woff2 (Google Fonts blocked at build).
+   ===================================================================== */
+
+/* --- Font aliases: expose self-hosted woff2 under the literal names the
+     ported Elementor CSS references. --- */
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap; src: url("../media/fonts/lato-400.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap; src: url("../media/fonts/lato-700.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: italic; font-weight: 400; font-display: swap; src: url("../media/fonts/lato-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: italic; font-weight: 700; font-display: swap; src: url("../media/fonts/lato-700-italic.woff2") format("woff2"); }
+/* Source Sans Pro (source's name) → Source Sans 3 woff2 (Adobe successor,
+   near-identical metrics). */
+@font-face { font-family: "Source Sans Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url("../media/fonts/source-sans-3-400.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url("../media/fonts/source-sans-3-600.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans Pro"; font-style: normal; font-weight: 700; font-display: swap; src: url("../media/fonts/source-sans-3-700.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans Pro"; font-style: italic; font-weight: 400; font-display: swap; src: url("../media/fonts/source-sans-3-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans Pro"; font-style: italic; font-weight: 600; font-display: swap; src: url("../media/fonts/source-sans-3-600-italic.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 400; font-display: swap; src: url("../media/fonts/roboto-400.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 500; font-display: swap; src: url("../media/fonts/roboto-500.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 700; font-display: swap; src: url("../media/fonts/roboto-700.woff2") format("woff2"); }
+
+/* --- Wrapper base: Elementor canvas body is white, system-font default --- */
+.orivelle-page {
+  --e-global-color-primary: #6EC1E4;
+  --e-global-color-secondary: #54595F;
+  --e-global-color-text: #7A7A7A;
+  --e-global-color-accent: #61CE70;
+  --widgets-spacing: 20px 20px;
+  background-color: #ffffff;
+  color: #333333;
+  font-family: -apple-system, "system-ui", "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 26.4px;
+}
+
+/* --- Elementor layout primitives (only the rules our body uses) --- */
+.orivelle-page .elementor *,
+.orivelle-page .elementor *::before,
+.orivelle-page .elementor *::after { box-sizing: border-box; }
+.orivelle-page .elementor-section { position: relative; }
+.orivelle-page .elementor-section .elementor-container {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.orivelle-page .elementor-section.elementor-section-boxed > .elementor-container { max-width: 1140px; }
+.orivelle-page .elementor-section.elementor-section-items-middle > .elementor-container { align-items: center; }
+.orivelle-page .elementor-section.elementor-section-items-bottom > .elementor-container { align-items: flex-end; }
+.orivelle-page .elementor-section.elementor-section-content-middle > .elementor-container,
+.orivelle-page .elementor-section.elementor-section-content-bottom > .elementor-container { align-items: center; }
+.orivelle-page .elementor-widget-wrap {
+  align-content: flex-start;
+  flex-wrap: wrap;
+  position: relative;
+  width: 100%;
+  display: flex;
+}
+.orivelle-page .elementor-widget-wrap > .elementor-element { width: 100%; }
+.orivelle-page .elementor-widget { position: relative; }
+.orivelle-page .elementor-widget:not(:last-child) { margin-bottom: 20px; }
+.orivelle-page .elementor-widget-container { width: 100%; }
+.orivelle-page .elementor-column {
+  display: flex;
+  min-height: 1px;
+  position: relative;
+}
+/* This page only uses col-100 (single-column sections). Elementor's base
+   only sets col widths at min-width:768px, which lets inner-section columns
+   (e.g. the share-buttons section) collapse to content width on mobile.
+   Apply 100% unconditionally so they fill at every breakpoint. */
+.orivelle-page .elementor-column.elementor-col-100 { width: 100%; }
+.orivelle-page .elementor-column-gap-default > .elementor-column > .elementor-element-populated { padding: 10px; }
+.orivelle-page .elementor-column-gap-no > .elementor-column > .elementor-element-populated { padding: 0; }
+.orivelle-page .elementor-element-populated { position: relative; }
+.orivelle-page .elementor-align-justify .elementor-button { width: 100%; }
+
+/* hide utility classes used on the desktop-only advertorial bar */
+@media (max-width: 1024px) {
+  .orivelle-page .elementor-hidden-tablet { display: none !important; }
+}
+@media (max-width: 767px) {
+  .orivelle-page .elementor-hidden-phone { display: none !important; }
+  .orivelle-page .elementor-hidden-mobile { display: none !important; }
+}
+
+/* --- Widget: heading --- */
+.orivelle-page .elementor-widget-heading .elementor-heading-title { padding: 0; margin: 0; line-height: 1; }
+.orivelle-page .elementor-widget-heading .elementor-heading-title[class*=elementor-size-] > a { color: inherit; font-size: inherit; line-height: inherit; }
+
+/* --- Widget: image --- */
+.orivelle-page .elementor-widget-image { text-align: center; }
+.orivelle-page .elementor-widget-image a { display: inline-block; }
+.orivelle-page .elementor-widget-image a img[src$=".svg"] { width: 48px; }
+.orivelle-page .elementor-widget-image img { max-width: 100%; height: auto; display: inline-block; vertical-align: middle; }
+.orivelle-page .widget-image-caption,
+.orivelle-page .wp-caption-text { color: #7A7A7A; font-family: "Roboto", sans-serif; font-weight: 400; font-size: 16px; line-height: 26.4px; margin: 12.92px 0; text-align: center; }
+.orivelle-page .wp-caption { max-width: 100%; }
+.orivelle-page figure.wp-caption { margin: 0; }
+.orivelle-page figure.wp-caption img { display: block; }
+
+/* --- Widget: text-editor --- */
+/* Astra theme base typography: p margin-bottom 1.75em, ul margin 1.5em/3em.
+   Elementor's heading widget resets its own margin, so these only hit body p/ul. */
+.orivelle-page .elementor-widget-text-editor { color: var(--e-global-color-text); font-family: "Roboto", sans-serif; font-weight: 400; }
+/* Tailwind v4 preflight sets img{display:block}; the source (no Tailwind)
+   keeps inline images (the 5-star ratings) inline on the byline line.
+   Force inline-block inside text-editor so they don't wrap to a new line. */
+.orivelle-page .elementor-widget-text-editor img { display: inline-block; vertical-align: middle; max-width: 100%; height: auto; }
+.orivelle-page .elementor-widget-text-editor p { margin: 0 0 1.75em 0; }
+.orivelle-page .elementor-text-editor ul { margin: 0 0 1.5em 3em; padding: 0; list-style: disc; }
+.orivelle-page .elementor-text-editor li { margin: 0; }
+.orivelle-page .elementor-text-editor a { color: inherit; }
+.orivelle-page .elementor-text-editor a:hover { text-decoration: underline; }
+.orivelle-page .elementor-widget-text-editor hr { border: none; border-top: 1px solid #eaeaea; margin: 1em 0; }
+.orivelle-page .elementor-widget-text-editor sup { font-size: 0.75em; vertical-align: super; }
+
+/* --- Widget: video --- */
+.orivelle-page .elementor-widget-video .elementor-widget-container { overflow: hidden; transform: translateZ(0); }
+.orivelle-page .elementor-widget-video .elementor-wrapper { aspect-ratio: var(--video-aspect-ratio, 1.77777); }
+.orivelle-page .elementor-widget-video .elementor-wrapper video {
+  background-color: #000;
+  border: none;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* --- Widget: button --- */
+.orivelle-page .elementor-button-wrapper { display: flex; }
+.orivelle-page .elementor-button {
+  background-color: #69727d;
+  border: none;
+  border-radius: 3px;
+  color: #fff;
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  padding: 12px 24px;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.orivelle-page .elementor-button:visited { color: #fff; }
+.orivelle-page .elementor-button-content-wrapper { display: flex; flex-direction: row; gap: 5px; justify-content: center; }
+.orivelle-page .elementor-button-text { display: inline-block; }
+.orivelle-page .elementor-button.elementor-size-sm { font-size: 15px; padding: 10px 20px; }
+
+/* --- Widget: icon-list (footer links) --- */
+.orivelle-page .elementor-icon-list-items { list-style-type: none; margin: 0; padding: 0; }
+.orivelle-page .elementor-icon-list-items.elementor-inline-items { display: flex; flex-wrap: wrap; margin-left: -8px; margin-right: -8px; justify-content: center; }
+.orivelle-page .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item { margin-left: 8px; margin-right: 8px; }
+.orivelle-page .elementor-icon-list-item { margin: 0; padding: 0; position: relative; align-items: center; display: flex; font-size: inherit; }
+.orivelle-page .elementor-icon-list-item a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; }
+.orivelle-page .elementor-widget.elementor-align-center .elementor-icon-list-item,
+.orivelle-page .elementor-widget.elementor-list-item-link-full_width .elementor-icon-list-item { justify-content: center; }
+
+/* --- Widget: share-buttons (elementor grid = CSS grid, not flex) --- */
+.orivelle-page .elementor-grid { display: grid; grid-column-gap: var(--grid-column-gap, 10px); grid-row-gap: var(--grid-row-gap, 10px); }
+.orivelle-page .elementor-grid-1 .elementor-grid { grid-template-columns: repeat(1, 1fr); }
+.orivelle-page .elementor-grid-2 .elementor-grid { grid-template-columns: repeat(2, 1fr); }
+.orivelle-page .elementor-grid-3 .elementor-grid { grid-template-columns: repeat(3, 1fr); }
+.orivelle-page .elementor-grid-4 .elementor-grid { grid-template-columns: repeat(4, 1fr); }
+.orivelle-page .elementor-grid-item { word-break: break-word; }
+.orivelle-page .elementor-share-btn {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-size: 10px;
+  height: 4.4em;
+  width: 100%;
+  justify-content: center;
+  transition: filter 0.3s;
+}
+.orivelle-page .elementor-share-btn:hover { filter: saturate(1.5) brightness(1.2); }
+.orivelle-page .elementor-share-buttons--shape-square .elementor-share-btn { border-radius: 0; }
+.orivelle-page .elementor-share-btn__icon {
+  align-items: center;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  padding: 0 1em;
+}
+.orivelle-page .elementor-share-btn__icon svg {
+  fill: #fff;
+  height: var(--e-share-buttons-icon-size, 1.7em);
+  width: var(--e-share-buttons-icon-size, 1.7em);
+}
+/* official brand colors, skin-flat = background */
+.orivelle-page .elementor-share-buttons--color-official.elementor-share-buttons--skin-flat .elementor-share-btn_facebook,
+.orivelle-page .elementor-share-btn_facebook { background-color: #3b5998; }
+.orivelle-page .elementor-share-buttons--color-official.elementor-share-buttons--skin-flat .elementor-share-btn_pinterest,
+.orivelle-page .elementor-share-btn_pinterest { background-color: #bd081c; }
+.orivelle-page .elementor-share-buttons--color-official.elementor-share-buttons--skin-flat .elementor-share-btn_x-twitter,
+.orivelle-page .elementor-share-btn_x-twitter { background-color: #000; }
+
+/* ===================================================================
+   post-9209.css — page-specific Elementor styles (verbatim, scoped to
+   .elementor-9209 which is the body root class). This is the authoritative
+   styling for every widget on the page.
+   =================================================================== */
+.elementor-9209 .elementor-element.elementor-element-6faa36d0 > .elementor-container > .elementor-column > .elementor-widget-wrap { align-content: flex-end; align-items: flex-end; }
+.elementor-9209 .elementor-element.elementor-element-6faa36d0:not(.elementor-motion-effects-element-type-background), .elementor-9209 .elementor-element.elementor-element-6faa36d0 > .elementor-motion-effects-container > .elementor-motion-effects-layer { background-color: #000000; }
+.elementor-9209 .elementor-element.elementor-element-6faa36d0 > .elementor-container { min-height: 0px; }
+.elementor-9209 .elementor-element.elementor-element-6faa36d0 { border-style: solid; border-width: 0px 0px 1px 0px; border-color: #EAEAEA; transition: background 0.3s, border 0.3s, border-radius 0.3s, box-shadow 0.3s; margin-top: 0px; margin-bottom: 0px; padding: 0px; }
+.elementor-9209 .elementor-element.elementor-element-26b4b44e > .elementor-widget-wrap > .elementor-widget:not(.elementor-widget__width-auto):not(.elementor-widget__width-initial):not(:last-child):not(.elementor-absolute) { margin-bottom: 0px; }
+.elementor-9209 .elementor-element.elementor-element-26b4b44e > .elementor-element-populated { padding: 0px; }
+.elementor-9209 .elementor-element.elementor-element-6d73766f > .elementor-widget-container { margin: 0px; padding: 0px; }
+.elementor-9209 .elementor-element.elementor-element-6d73766f { text-align: center; }
+.elementor-9209 .elementor-element.elementor-element-6d73766f .elementor-heading-title { font-family: "Source Sans Pro", Sans-serif; font-size: 15px; font-weight: 400; color: #B1B1B1; }
+
+.elementor-9209 .elementor-element.elementor-element-72ba8969 > .elementor-container > .elementor-column > .elementor-widget-wrap { align-content: center; align-items: center; }
+.elementor-9209 .elementor-element.elementor-element-72ba8969 > .elementor-container { max-width: 880px; }
+.elementor-9209 .elementor-element.elementor-element-72ba8969 { border-style: solid; border-width: 0px 0px 1px 0px; border-color: #F1F1F1; margin-top: -10px; margin-bottom: 0px; }
+.elementor-9209 .elementor-element.elementor-element-13c02399 > .elementor-widget-container { margin: 10px 0px; padding: 0px; }
+.elementor-9209 .elementor-element.elementor-element-13c02399 { text-align: left; }
+.elementor-9209 .elementor-element.elementor-element-13c02399 img { width: 33%; }
+
+.elementor-9209 .elementor-element.elementor-element-3494d64c > .elementor-container { max-width: 880px; }
+.elementor-9209 .elementor-element.elementor-element-3494d64c { padding: 0px 0px 50px 0px; }
+.elementor-9209 .elementor-element.elementor-element-4e7c2006 > .elementor-element-populated { margin: 0px; --e-column-margin-right: 0px; --e-column-margin-left: 0px; }
+
+.elementor-9209 .elementor-element.elementor-element-2fdb6176 > .elementor-widget-container { margin: 0px; }
+.elementor-9209 .elementor-element.elementor-element-2fdb6176 { text-align: left; }
+.elementor-9209 .elementor-element.elementor-element-2fdb6176 .elementor-heading-title { font-family: "Lato", Sans-serif; font-size: 44px; font-weight: 700; line-height: 48px; color: #333333; }
+
+.elementor-9209 .elementor-element.elementor-element-18653fba > .elementor-container > .elementor-column > .elementor-widget-wrap { align-content: center; align-items: center; }
+.elementor-9209 .elementor-element.elementor-element-18653fba { margin-top: 0px; margin-bottom: 5px; }
+.elementor-9209 .elementor-element.elementor-element-6a21d77c > .elementor-widget-container { margin: 0px; }
+.elementor-9209 .elementor-element.elementor-element-6a21d77c { --grid-side-margin: 10px; --grid-column-gap: 10px; --grid-row-gap: 10px; --grid-bottom-margin: 10px; }
+.elementor-9209 .elementor-element.elementor-element-6a21d77c .elementor-share-btn { height: 4.4em; }
+
+.elementor-9209 .elementor-element.elementor-element-55513e94 .elementor-wrapper { --video-aspect-ratio: 1.77777; }
+
+/* blue callout boxes (intro, testimonials) */
+.elementor-9209 .elementor-element.elementor-element-5737ca90,
+.elementor-9209 .elementor-element.elementor-element-5797b87b,
+.elementor-9209 .elementor-element.elementor-element-26d6c792 { background-color: #EDF9FF; border-style: solid; border-width: 0px 5px 0px 0px; border-color: #337AB7; transition: background 0.3s, border 0.3s, border-radius 0.3s, box-shadow 0.3s; margin-top: 0px; margin-bottom: 20px; padding: 8px 14px 8px 14px; border-radius: 5px; }
+.elementor-9209 .elementor-element.elementor-element-5737ca90:hover,
+.elementor-9209 .elementor-element.elementor-element-5797b87b:hover,
+.elementor-9209 .elementor-element.elementor-element-26d6c792:hover { box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.5); }
+
+/* intro text (Source Sans Pro 20px/32px) */
+.elementor-9209 .elementor-element.elementor-element-64ed9624,
+.elementor-9209 .elementor-element.elementor-element-3a969b34,
+.elementor-9209 .elementor-element.elementor-element-77d6069d,
+.elementor-9209 .elementor-element.elementor-element-20ac697d { color: #333333; font-family: "Source Sans Pro", Sans-serif; font-size: 20px; font-weight: 400; line-height: 32px; }
+.elementor-9209 .elementor-element.elementor-element-64ed9624 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-3a969b34 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-77d6069d > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-20ac697d > .elementor-widget-container { margin: -7px 0px -31px 0px; padding: 0px; }
+
+/* body text blocks (Lato 18px/26px) */
+.elementor-9209 .elementor-element.elementor-element-664d7d28,
+.elementor-9209 .elementor-element.elementor-element-40a01f08,
+.elementor-9209 .elementor-element.elementor-element-4097d21c,
+.elementor-9209 .elementor-element.elementor-element-5e06c444,
+.elementor-9209 .elementor-element.elementor-element-50daac66,
+.elementor-9209 .elementor-element.elementor-element-7c96f9ff,
+.elementor-9209 .elementor-element.elementor-element-526d9d6a,
+.elementor-9209 .elementor-element.elementor-element-bc11887,
+.elementor-9209 .elementor-element.elementor-element-e2914f0,
+.elementor-9209 .elementor-element.elementor-element-0a0935b,
+.elementor-9209 .elementor-element.elementor-element-40fbafab { text-align: left; color: #333333; font-family: "Lato", Sans-serif; font-size: 18px; font-weight: 400; line-height: 26px; }
+
+/* section headings (Lato 30px/37px 700) */
+.elementor-9209 .elementor-element.elementor-element-5656e1cb,
+.elementor-9209 .elementor-element.elementor-element-4fecd98d,
+.elementor-9209 .elementor-element.elementor-element-7ceb0474,
+.elementor-9209 .elementor-element.elementor-element-db7f3a0,
+.elementor-9209 .elementor-element.elementor-element-1aa840a4,
+.elementor-9209 .elementor-element.elementor-element-2d7aef98,
+.elementor-9209 .elementor-element.elementor-element-12a067ef,
+.elementor-9209 .elementor-element.elementor-element-3f701ee4,
+.elementor-9209 .elementor-element.elementor-element-8e5ba10,
+.elementor-9209 .elementor-element.elementor-element-733d816 { text-align: left; }
+.elementor-9209 .elementor-element.elementor-element-5656e1cb > .elementor-widget-container { margin: 0px; }
+.elementor-9209 .elementor-element.elementor-element-4fecd98d > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-7ceb0474 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-db7f3a0 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-1aa840a4 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-2d7aef98 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-12a067ef > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-3f701ee4 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-8e5ba10 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-733d816 > .elementor-widget-container { margin: 20px 0px 0px 0px; }
+.elementor-9209 .elementor-element.elementor-element-5656e1cb .elementor-heading-title,
+.elementor-9209 .elementor-element.elementor-element-4fecd98d .elementor-heading-title,
+.elementor-9209 .elementor-element.elementor-element-7ceb0474 .elementor-heading-title,
+.elementor-9209 .elementor-element.elementor-element-db7f3a0 .elementor-heading-title,
+.elementor-9209 .elementor-element.elementor-element-1aa840a4 .elementor-heading-title,
+.elementor-9209 .elementor-element.elementor-element-2d7aef98 .elementor-heading-title,
+.elementor-9209 .elementor-element.elementor-element-12a067ef .elementor-heading-title,
+.elementor-9209 .elementor-element.elementor-element-3f701ee4 .elementor-heading-title,
+.elementor-9209 .elementor-element.elementor-element-8e5ba10 .elementor-heading-title,
+.elementor-9209 .elementor-element.elementor-element-733d816 .elementor-heading-title { font-family: "Lato", Sans-serif; font-size: 30px; font-weight: 700; line-height: 37px; color: #333333; }
+/* 3f701ee4 + 8e5ba10 + 733d816 have 40px top margin (not 20px) */
+.elementor-9209 .elementor-element.elementor-element-3f701ee4 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-8e5ba10 > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-733d816 > .elementor-widget-container { margin: 40px 0px 0px 0px; }
+
+/* videos 2 + 3 aspect ratio */
+.elementor-9209 .elementor-element.elementor-element-1f2fc14f .elementor-wrapper,
+.elementor-9209 .elementor-element.elementor-element-d84bbf7 .elementor-wrapper { --video-aspect-ratio: 1.77777; }
+
+/* full-width images (source uses width:100000px as a "full bleed" hack and
+   width:100% on others; both render as 100% of the 880px column) */
+.elementor-9209 .elementor-element.elementor-element-2a0b803 img,
+.elementor-9209 .elementor-element.elementor-element-23911852 img,
+.elementor-9209 .elementor-element.elementor-element-2f9b66ec img { width: 100%; }
+.elementor-9209 .elementor-element.elementor-element-50687fbe img,
+.elementor-9209 .elementor-element.elementor-element-27b8bf47 img,
+.elementor-9209 .elementor-element.elementor-element-40e440d7 img { width: 100%; }
+.elementor-9209 .elementor-element.elementor-element-40e440d7 > .elementor-widget-container { margin: 30px 0px 0px 0px; }
+
+/* CTA buttons (green #1FBA34, Roboto 30px/38px 700) */
+.elementor-9209 .elementor-element.elementor-element-5f919ada .elementor-button,
+.elementor-9209 .elementor-element.elementor-element-441c54d .elementor-button,
+.elementor-9209 .elementor-element.elementor-element-5ed31e9 .elementor-button {
+  background-color: #1FBA34;
+  font-family: "Roboto", Sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 38px;
+  border-radius: 7px;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.35);
+  padding: 15px;
+  text-align: center;
+}
+.elementor-9209 .elementor-element.elementor-element-5f919ada .elementor-button:hover,
+.elementor-9209 .elementor-element.elementor-element-5f919ada .elementor-button:focus,
+.elementor-9209 .elementor-element.elementor-element-441c54d .elementor-button:hover,
+.elementor-9209 .elementor-element.elementor-element-441c54d .elementor-button:focus,
+.elementor-9209 .elementor-element.elementor-element-5ed31e9 .elementor-button:hover,
+.elementor-9209 .elementor-element.elementor-element-5ed31e9 .elementor-button:focus { background-color: #07893A; }
+.elementor-9209 .elementor-element.elementor-element-5f919ada > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-441c54d > .elementor-widget-container,
+.elementor-9209 .elementor-element.elementor-element-5ed31e9 > .elementor-widget-container { margin: 0px 0px 40px 0px; }
+
+/* yellow warning box (stock warning) */
+.elementor-9209 .elementor-element.elementor-element-21f2662 { background-color: #FEF5C4; border-style: dashed; border-width: 3px; border-color: #FE7D7F; box-shadow: 0px 0px 10px 0px #FADF98; transition: background 0.3s, border 0.3s, border-radius 0.3s, box-shadow 0.3s; margin-top: 0px; margin-bottom: 20px; padding: 8px 14px 8px 14px; border-radius: 0; }
+.elementor-9209 .elementor-element.elementor-element-21f2662:hover { box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.5); }
+
+/* footer (black) */
+.elementor-9209 .elementor-element.elementor-element-423e118c:not(.elementor-motion-effects-element-type-background),
+.elementor-9209 .elementor-element.elementor-element-423e118c > .elementor-motion-effects-container > .elementor-motion-effects-layer { background-color: #000000; }
+.elementor-9209 .elementor-element.elementor-element-423e118c > .elementor-container { max-width: 880px; }
+.elementor-9209 .elementor-element.elementor-element-423e118c { transition: background 0.3s, border 0.3s, border-radius 0.3s, box-shadow 0.3s; padding: 20px 0px 0px 0px; }
+.elementor-9209 .elementor-element.elementor-element-582dce00 > .elementor-widget-wrap > .elementor-widget:not(.elementor-widget__width-auto):not(.elementor-widget__width-initial):not(:last-child):not(.elementor-absolute) { margin-bottom: 30px; }
+
+/* footer icon list (Noto Sans JP 14px → alias to Lato; English link text) */
+.elementor-9209 .elementor-element.elementor-element-30b86af0 > .elementor-widget-container { margin: 30px 0px 0px 0px; padding: 5px; }
+.elementor-9209 .elementor-element.elementor-element-30b86af0 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:last-child) { padding-bottom: calc(19px/2); }
+.elementor-9209 .elementor-element.elementor-element-30b86af0 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:first-child) { margin-top: calc(19px/2); }
+.elementor-9209 .elementor-element.elementor-element-30b86af0 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item { margin-right: calc(19px/2); margin-left: calc(19px/2); }
+.elementor-9209 .elementor-element.elementor-element-30b86af0 .elementor-icon-list-item > .elementor-icon-list-text,
+.elementor-9209 .elementor-element.elementor-element-30b86af0 .elementor-icon-list-item > a { font-family: "Lato", Sans-serif; font-size: 14px; font-weight: 400; line-height: 15px; }
+.elementor-9209 .elementor-element.elementor-element-30b86af0 .elementor-icon-list-text { color: #7B7B7B; transition: color 0.3s; }
+.elementor-9209 .elementor-element.elementor-element-30b86af0 .elementor-icon-list-item:hover .elementor-icon-list-text { color: #54595F; }
+
+/* footer disclaimers (Lato 14px/21px #7B7B7B) */
+.elementor-9209 .elementor-element.elementor-element-73285e5 > .elementor-widget-container { margin: 0px 0px 20px 0px; }
+.elementor-9209 .elementor-element.elementor-element-73285e5 { color: #7B7B7B; font-family: "Lato", Sans-serif; font-size: 14px; font-weight: 400; line-height: 21px; }
+
+/* ===== Responsive: tablet (≤1024) ===== */
+@media (max-width: 1024px) {
+  .elementor-9209 .elementor-element.elementor-element-13c02399 img { width: 40%; }
+  .elementor-9209 .elementor-element.elementor-element-3494d64c { padding: 20px 0px 20px 0px; }
+}
+
+/* ===== Responsive: mobile (≤767) ===== */
+@media (max-width: 767px) {
+  .elementor-9209 .elementor-element.elementor-element-6faa36d0 { padding: 0px; }
+  .elementor-9209 .elementor-element.elementor-element-72ba8969 { padding: 0px; }
+  .elementor-9209 .elementor-element.elementor-element-13c02399 { text-align: left; }
+  .elementor-9209 .elementor-element.elementor-element-13c02399 img { width: 70%; }
+  .elementor-9209 .elementor-element.elementor-element-3494d64c { padding: 0px; }
+  .elementor-9209 .elementor-element.elementor-element-2fdb6176 .elementor-heading-title { font-size: 32px; line-height: 36px; }
+  .elementor-9209 .elementor-element.elementor-element-18653fba { margin-top: 0px; margin-bottom: 0px; }
+  .elementor-9209 .elementor-element.elementor-element-64ed9624,
+  .elementor-9209 .elementor-element.elementor-element-3a969b34,
+  .elementor-9209 .elementor-element.elementor-element-77d6069d,
+  .elementor-9209 .elementor-element.elementor-element-20ac697d { font-size: 20px; line-height: 26px; }
+  .elementor-9209 .elementor-element.elementor-element-5656e1cb .elementor-heading-title,
+  .elementor-9209 .elementor-element.elementor-element-4fecd98d .elementor-heading-title,
+  .elementor-9209 .elementor-element.elementor-element-7ceb0474 .elementor-heading-title,
+  .elementor-9209 .elementor-element.elementor-element-db7f3a0 .elementor-heading-title,
+  .elementor-9209 .elementor-element.elementor-element-1aa840a4 .elementor-heading-title,
+  .elementor-9209 .elementor-element.elementor-element-2d7aef98 .elementor-heading-title,
+  .elementor-9209 .elementor-element.elementor-element-12a067ef .elementor-heading-title,
+  .elementor-9209 .elementor-element.elementor-element-3f701ee4 .elementor-heading-title,
+  .elementor-9209 .elementor-element.elementor-element-8e5ba10 .elementor-heading-title,
+  .elementor-9209 .elementor-element.elementor-element-733d816 .elementor-heading-title { font-size: 24px; }
+  .elementor-9209 .elementor-element.elementor-element-5f919ada .elementor-button,
+  .elementor-9209 .elementor-element.elementor-element-441c54d .elementor-button,
+  .elementor-9209 .elementor-element.elementor-element-5ed31e9 .elementor-button { font-size: 23px; line-height: 26px; }
+  .elementor-9209 .elementor-element.elementor-element-423e118c { padding: 10px 0px 10px 0px; }
+  .elementor-9209 .elementor-element.elementor-element-30b86af0 .elementor-icon-list-item > .elementor-icon-list-text,
+  .elementor-9209 .elementor-element.elementor-element-30b86af0 .elementor-icon-list-item > a { font-size: 16px; line-height: 26px; }
+  .elementor-9209 .elementor-element.elementor-element-73285e5 { font-size: 16px; line-height: 26px; }
+}
+
+/* --- Floating CTA button (appears after scrolling 30% down the page) --- */
+.orivelle-cta-floater {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 9999;
+  transform: translateX(-50%) translateY(150%);
+  display: inline-block;
+  max-width: calc(100% - 32px);
+  background-color: #1FBA34;
+  color: #ffffff;
+  font-family: "Roboto", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 7px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  padding: 14px 32px;
+  transition: transform 0.4s ease, background-color 0.3s;
+}
+.orivelle-cta-floater:hover,
+.orivelle-cta-floater:focus {
+  background-color: #07893A;
+}
+.orivelle-cta-floater.is-visible {
+  transform: translateX(-50%) translateY(0);
+}
+@media (max-width: 767px) {
+  .orivelle-cta-floater {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+    transform: translateY(150%);
+    font-size: 17px;
+    padding: 14px 20px;
+  }
+  .orivelle-cta-floater.is-visible {
+    transform: translateY(0);
+  }
+}
