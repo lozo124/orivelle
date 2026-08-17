@@ -1,0 +1,211 @@
+/* ============================================================
+   custom.css — happybriascorner static page
+
+   1. Self-hosted Source Sans 3
+      (replaces the Google Fonts <link> of the original page)
+   2. Floating bottom CTA bar
+      (new, static-page-only — see js/main.js)
+   3. The original inline <style> block
+      (wheel + Facebook styles, verbatim except the cross.svg url)
+   ============================================================ */
+
+/* ---------- 1. Source Sans 3 (local, latin) ---------- */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../media/fonts/source-sans-3-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../media/fonts/source-sans-3-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../media/fonts/source-sans-3-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../media/fonts/source-sans-3-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../media/fonts/source-sans-3-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../media/fonts/source-sans-3-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../media/fonts/source-sans-3-500-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../media/fonts/source-sans-3-600-italic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- 2. Floating bottom CTA bar ---------- */
+/* Appears once the visitor has scrolled through 30% of the page
+   (js/main.js toggles .is-visible). The button inside reuses the
+   exact utility classes of the in-article CTAs, so its look stays
+   in sync automatically. */
+.hbc-floating-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(110%);
+  transition: transform 0.35s ease;
+  /* the CTA is d-inline-flex (inline-level) — center it via the line box */
+  text-align: center;
+}
+
+.hbc-floating-bar.is-visible {
+  transform: translateY(0);
+}
+
+/* Cap the button at the article column width on desktop. */
+.hbc-floating-bar .f-14 {
+  max-width: 860px;
+}
+
+/* ---------- 3. Original inline <style> (verbatim) ---------- */
+/* WHEEL START */
+    .spin-wrapper img { max-width: 100%; }
+    #align .spin-wrapper p { text-align: center; font-size: 21px !important; line-height: 1.4 !important; margin-bottom: 15px }
+    .wheel { max-width: 400px; }
+    .wheel-cursor { width: 150px !important; height: 150px; top: 49%; left: 50%; -webkit-transform: translate(-50%, -50%); -ms-transform: translate(-50%, -50%); transform: translate(-50%, -50%) }
+    .cursor-text { position: absolute; z-index: 2; display: inline-block; width: 70px !important; height: 70px; line-height: 70px; cursor: pointer; border-radius: 50%; vertical-align: middle; font-family: 'Inter', sans-serif; text-align: center; background-color: #ccc; border: 1px solid #ccc; top: 50%; left: 50%; font-size: 12px; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-transform: translate(-50%, -50%); -ms-transform: translate(-50%, -50%); transform: translate(-50%, -50%); -webkit-box-shadow: rgba(255,255,255,1) 0 -2px 0 inset, rgba(255,255,255,1) 0 2px 0 inset, rgba(0,0,0,.4) 0 0 5px; box-shadow: rgba(255,255,255,1) 0 -2px 0 inset, rgba(255,255,255,1) 0 2px 0 inset, rgba(0,0,0,.4) 0 0 5px; background: #fff; background: -webkit-radial-gradient(center, ellipse cover, rgba(255,255,255,1) 0, rgba(234,234,234,1) 100%); background: radial-gradient(ellipse at center, rgba(255,255,255,1) 0, rgba(234,234,234,1) 100%) }
+    .wheel-img { -webkit-transition: 4s; -o-transition: 4s; transition: 4s }
+    .close-popup { position: absolute; width: 30px; height: 30px; background-image: url("../media/cross.svg"); background-size: 100%; top: -40px; border-radius: 50%; -webkit-box-shadow: 0 0 10px #fff; box-shadow: 0 0 10px #fff; right: -40px; cursor: pointer }
+    .cursor-text:active { -webkit-box-shadow: rgba(0,0,0,.4) 0 0 5px inset; box-shadow: rgba(0,0,0,.4) 0 0 5px inset }
+    .pop-up-layer { position: fixed !important; top: 0 !important; width: 100% !important; height: 100% !important; background-color: rgba(0,0,0,.7) !important; z-index: 99 !important }
+    .pop-up-layer-show { display: block }
+    .pop-up-window { max-width: 400px; right: 0; left: 0; top: 50%; padding: 10px; padding-top: 70px; padding-bottom: 20px; background: #fff none repeat scroll 0 0; padding-top: 70px; animation: .7s ease 0s normal none 1 running pop-up-appear; transform: translateY(-50%); }
+    .pop-up-window::before { content: ""; position: absolute; width: 110px; height: 110px; top: -55px; left: 0; right: 0; margin: 0 auto; background-color: #71c341; border-radius: 50%; animation: .5s ease .6s normal backwards 1 running pop-up-appear-before }
+    .pop-up-window::after { content: ""; position: absolute; width: 50px; height: 20px; top: -20px; left: 0; right: 0; margin: 0 auto; border-width: medium medium 4px 4px; border-style: none none solid solid; border-color: currentcolor currentcolor #fff #fff; -moz-border-top-colors: none; -moz-border-right-colors: none; -moz-border-bottom-colors: none; -moz-border-left-colors: none; border-image: none; transform: rotate(-45deg); transition: opacity 1s ease 0s; animation: .5s ease .6s normal backwards 1 running pop-up-appear-after }
+    .super-rotation { -webkit-animation-name: super-rotation; animation-name: super-rotation; -webkit-animation-duration: 7s; animation-duration: 7s; -webkit-animation-fill-mode: forwards; animation-fill-mode: forwards; -webkit-transition-timing-function: ease-in-out; -o-transition-timing-function: ease-in-out; transition-timing-function: ease-in-out }
+    @-webkit-keyframes super-rotation { 70% { -webkit-transform: rotate(1783deg); transform: rotate(1783deg) } 100% { -webkit-transform: rotate(1774deg); transform: rotate(1774deg) } }
+    @keyframes super-rotation { 70% { -webkit-transform: rotate(1783deg); transform: rotate(1783deg) } 100% { -webkit-transform: rotate(1774deg); transform: rotate(1774deg) } }
+    .pop-up-heading { display: block; font-size: 31px; margin-bottom: 20px; }
+    .pop-up-text { font-size: 22px; line-height: 30px; text-align: center }
+    .pop-up-button { text-transform: uppercase; text-decoration: none; padding: 10px 20%; font-size: 20px; border-radius: 5px; background-color: #71c341; color: #fff !important; border: medium none; cursor: pointer; outline: medium none; margin-top: 15px; display: block; }
+    .pop-up-button:hover { color: #fff; text-decoration: none }
+    @media screen and (max-width: 480px) { .wheel_input { width: 90% !important; } .country_select { width: 96% !important; } }
+    /* WHEEL END */
+
+    /* FACEBOOK-SPECIFIC ADDITIONS */
+    .fb-social-bar {
+      background: #f0f2f5;
+      border-bottom: 1px solid #ddd;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #555;
+      text-align: center;
+    }
+    .fb-social-bar strong { color: #1877f2; }
+    .fb-share-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #606770;
+    }
+    .fb-share-count .share-icon {
+      color: #1877f2;
+    }
+    .trust-strip {
+      background: linear-gradient(135deg, #f8fff5, #edfbe5);
+      border: 1px solid #c3e6cb;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #2d6a4f;
+      text-align: center;
+    }
+    .trust-strip span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+    .skeptic-box {
+      background: #fff8e1;
+      border-left: 4px solid #ffc107;
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 14px;
+      color: #5a4700;
+    }
+    .skeptic-box em { font-style: normal; font-weight: 700; }
+    .fb-comment-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .fb-comment-header img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+    .fb-comment-meta { font-size: 12px; color: #888; }
+    .fb-comment-name { font-weight: 700; font-size: 14px; color: #1c1e21; margin: 0; }
+    .fb-reactions { font-size: 12px; color: #888; margin-top: 8px; display: flex; gap: 12px; }
+    .fb-reactions span { cursor: pointer; }
+    .fb-reactions span:hover { color: #1877f2; text-decoration: underline; }
+    .pre-story-hook {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #664d03;
+      text-align: center;
+    }
+    .fb-viral-badge {
+      background: #e7f3ff;
+      border: 1px solid #b0d4f9;
+      border-radius: 20px;
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #1877f2;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    /* WHEEL END */
