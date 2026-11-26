@@ -137,3 +137,7 @@ out and scrolls to that offer box. The cursor accepts one spin only.
 - Console on a local test server: one expected 404 (`/cdn-cgi/trace` is not
   served off Cloudflare). MaxConv's `visit/log` call is CORS-blocked from a
   `127.0.0.1` test origin — the tracker's behaviour, not the page's.
+- Opened straight from disk (`file://`) as well: styles, 22 images, fonts and
+  both videos load, the country lookup succeeds through Cloudflare's public
+  trace. Only MaxConv's `//track…` script needs an http(s) origin, so check
+  the tracker on a server.
