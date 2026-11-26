@@ -1,28 +1,23 @@
 /* ─────────────────────────────────────────────────────────────────────────
    Dynamic geo-based pricing for the Orivelle FungOpen EN landing page.
 
-   Detects the visitor's country and swaps every dollar amount in the article
-   to the local currency — the two product prices (the single pen, the per-pen
-   price of the 6-pen bundle) and the five figures of the copy (the comparison
-   list and the laser-treatment anecdote) — in the format the checkout itself
-   uses. Defaults to USD if detection fails or the country isn't in the table.
+   Puts the whole article in the visitor's currency. The single-pen price is
+   the checkout's; every other amount keeps the origin's figure and only
+   changes its currency unit (the kr currencies are the exception — there the
+   figures are converted, see the build script). Defaults to USD if detection
+   fails or the country isn't in the table.
 
-   Product prices: the Orivelle checkout, read on 2026-11-26
+   Single-pen price: the Orivelle checkout, read on 2026-11-26
    (cart.tryorivelle.com/ap/products-order/<geo>…), 1x offer of the
-   50 / 60 / 70 % tier that this page advertises:
+   50 / 60 / 70 % tier that this page advertises — the tier of us-sub-5:
 
-     checkout          1x (was)             6x, per pen
-     us-sub-5          $19.99 ($39.99)      $9.99        <- the page's default
-     uk-sub-5          £16.95 (£33.90)      £8.99
-     de, eu, fr, it…   19.99 € (39.99 €)    9.99 €
-     ch                CHF 19.99 (39.99)    CHF 9.99
-     dk                149.00 kr (299.00)   75.00 kr
-     no                199.00 kr (400.00)   99.00 kr
-     se                199.00 kr (400.00)   99.00 kr
+     us-sub-5          $19.99 (was $39.99)      <- the page's default
+     uk-sub-5          £16.95 (£33.90)
+     de, eu, fr, it…   19.99 € (39.99 €)
+     ch                CHF 19.99 (39.99)
+     dk                149.00 kr (299.00)
+     no, se            199.00 kr (400.00)
      ca, il            $19.99 — USD, as us
-
-   The other figures are the origin's own copy (USD) converted at the ECB
-   reference rates of 2026-11-25 and rounded to two significant figures.
 
    ───────────────────────────────────────────────────────────────────────── */
 (function () {
@@ -40,9 +35,9 @@
        data-prices="key key"  on an element whose own text nodes hold them */
   var PRICES = {
     USD: { pen: '$19.99', pen6: '10$', laser: '$500-1,500', pills: '$400+', podiatrist: '$200+', session: '$280', total: '$1,100', wasted: 'HUNDREDS of dollars' },
-    GBP: { pen: '£16.95', pen6: '£9', laser: '£380-1,100', pills: '£310+', podiatrist: '£150+', session: '£220', total: '£840', wasted: 'HUNDREDS of pounds' },
-    EUR: { pen: '19.99 €', pen6: '10 €', laser: '460-1,400 €', pills: '370 €+', podiatrist: '180 €+', session: '260 €', total: '1,000 €', wasted: 'HUNDREDS of euros' },
-    CHF: { pen: 'CHF 19.99', pen6: 'CHF 10', laser: 'CHF 420-1,200', pills: 'CHF 330+', podiatrist: 'CHF 170+', session: 'CHF 240', total: 'CHF 910', wasted: 'HUNDREDS of Swiss francs' },
+    GBP: { pen: '£16.95', pen6: '£10', laser: '£500-1,500', pills: '£400+', podiatrist: '£200+', session: '£280', total: '£1,100', wasted: 'HUNDREDS of pounds' },
+    EUR: { pen: '19.99 €', pen6: '10 €', laser: '500-1,500 €', pills: '400 €+', podiatrist: '200 €+', session: '280 €', total: '1,100 €', wasted: 'HUNDREDS of euros' },
+    CHF: { pen: 'CHF 19.99', pen6: 'CHF 10', laser: 'CHF 500-1,500', pills: 'CHF 400+', podiatrist: 'CHF 200+', session: 'CHF 280', total: 'CHF 1,100', wasted: 'HUNDREDS of Swiss francs' },
     DKK: { pen: '149.00 kr', pen6: '75 kr', laser: '3,400-10,000 kr', pills: '2,700 kr+', podiatrist: '1,400 kr+', session: '2,000 kr', total: '7,500 kr', wasted: 'THOUSANDS of kroner' },
     NOK: { pen: '199.00 kr', pen6: '100 kr', laser: '4,900-15,000 kr', pills: '3,900 kr+', podiatrist: '2,000 kr+', session: '2,800 kr', total: '11,000 kr', wasted: 'THOUSANDS of kroner' },
     SEK: { pen: '199.00 kr', pen6: '100 kr', laser: '5,100-15,000 kr', pills: '4,100 kr+', podiatrist: '2,100 kr+', session: '2,900 kr', total: '11,000 kr', wasted: 'THOUSANDS of kronor' },

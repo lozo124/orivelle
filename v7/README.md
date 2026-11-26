@@ -3,8 +3,8 @@
 Static clone of `https://ppadvert.com/landing/orivelle-fungopen-en/` — the
 English Orivelle nail-pen advertorial ("My Doctor Said It'd Take Up To A Year
 To Treat My Relentless Toenail Fungus…") with its discount wheel, built into
-`orivelle/v7/`. The page is in US dollars as shipped; `js/pricing.js` swaps the
-two product prices to the visitor's currency (default USD).
+`orivelle/v7/`. The page is in US dollars as shipped; `js/pricing.js` puts all
+its amounts in the visitor's currency (default USD).
 
 ## Structure
 
@@ -31,23 +31,62 @@ country without a VPN add `?geo=GB` (any ISO code) to the URL.
 
 ## Prices by country
 
-Read from the Orivelle checkout on 2026-11-26 — the 1x offer of the
-50 / 60 / 70 % tier this page advertises (1 pen −50 %, 3 pens −60 %,
-6 pens −70 %), the tier of `cart.tryorivelle.com/ap/products-order/us-sub-5`.
+One currency per visitor for the whole page. **Only the single-pen price
+follows the checkout**; every other amount on the page keeps the origin's
+figure and merely changes its currency unit.
 
-| visitor from | currency | shown on the page | checkout it comes from |
+The single-pen price is the 1x offer of the 50 / 60 / 70 % tier this page
+advertises (1 pen −50 %, 3 pens −60 %, 6 pens −70 %), read from the Orivelle
+checkout on 2026-11-26 — the tier of
+`cart.tryorivelle.com/ap/products-order/us-sub-5`:
+
+| visitor from | currency | "Orivelle Pen: less than …" | checkout it comes from |
 |---|---|---|---|
-| US, CA, IL — and **everywhere else (default)** | USD | less than **$19.99** · less than **10$** per pen | `us-sub-5` (1x $19.99, was $39.99; 6x $9.99 each) |
-| GB (+ GG, JE, IM) | GBP | less than **£16.95** · less than **£9** per pen | `uk-sub-5` (1x £16.95, was £33.90; 6x £8.99 each) |
-| euro area (AT, BE, BG, CY, DE, EE, ES, FI, FR, GR, HR, IE, IT, LT, LU, LV, MT, NL, PT, SI, SK) | EUR | less than **19.99 €** · less than **10 €** per pen | `de`, `eu`, `fr`, `it`, `es`, `fi`, `pt` (1x 19.99 €, was 39.99 €; 6x 9.99 € each) |
-| CH | CHF | less than **CHF 19.99** · less than **CHF 10** per pen | `ch` (1x CHF 19.99, was CHF 39.99; 6x CHF 9.99 each) |
-| DK | DKK | less than **149.00 kr** · less than **75 kr** per pen | `dk` (1x 149.00 kr, was 299.00 kr; 6x 75.00 kr each) |
-| NO | NOK | less than **199.00 kr** · less than **100 kr** per pen | `no` (1x 199.00 kr, was 400.00 kr; 6x 99.00 kr each) |
-| SE | SEK | less than **199.00 kr** · less than **100 kr** per pen | `se` (1x 199.00 kr, was 400.00 kr; 6x 99.00 kr each) |
+| US, CA, IL — and **everywhere else (default)** | USD | **$19.99** | `us-sub-5` (was $39.99) |
+| GB (+ GG, JE, IM) | GBP | **£16.95** | `uk-sub-5` (was £33.90) |
+| euro area (AT, BE, BG, CY, DE, EE, ES, FI, FR, GR, HR, IE, IT, LT, LU, LV, MT, NL, PT, SI, SK) | EUR | **19.99 €** | `de`, `eu`, `fr`, `it`, `es`, `fi`, `pt` (was 39.99 €) |
+| CH | CHF | **CHF 19.99** | `ch` (was CHF 39.99) |
+| DK | DKK | **149.00 kr** | `dk` (was 299.00 kr) |
+| NO | NOK | **199.00 kr** | `no` (was 400.00 kr) |
+| SE | SEK | **199.00 kr** | `se` (was 400.00 kr) |
 
-Amounts and the way they are written follow each checkout page ("Only £ 16.95",
+The way each amount is written follows its checkout page ("Only £ 16.95",
 "Nur 19.99 €", "Kun 149.00 kr"). CA checks out in USD (`ca`, `ca-fr-sub-5`);
 AU, NZ and other countries have no checkout of their own and keep USD.
+
+- **The article's other amounts keep their figures and change unit** — the
+  comparison list, the laser anecdote, the 6-pack line and the testimonial:
+
+  | | USD (as on the origin) | GBP | EUR | CHF |
+  |---|---|---|---|---|
+  | Laser treatment | $500-1,500 | £500-1,500 | 500-1,500 € | CHF 500-1,500 |
+  | Prescription pills | $400+ | £400+ | 400 €+ | CHF 400+ |
+  | Podiatrist visits | $200+ | £200+ | 200 €+ | CHF 200+ |
+  | per session · spent over | $280 · $1,100 | £280 · £1,100 | 280 € · 1,100 € | CHF 280 · CHF 1,100 |
+  | 6-pack, per pen | 10$ | £10 | 10 € | CHF 10 |
+  | "HUNDREDS of …" | dollars | pounds | euros | Swiss francs |
+
+  ("less than £10 / 10 € / CHF 10 per pen" holds: the checkout's 6-pack is
+  £8.99 / 9.99 € / CHF 9.99 per pen.)
+- **The kr currencies are the exception so far.** 1 USD is 7–10 kr, so the
+  origin's figures with a "kr" unit would contradict the page itself ("less
+  than 10 kr per pen" next to a single pen at 149 kr, where the checkout
+  charges 75 kr per pen in the 6-pack). There the figures stay converted —
+  the origin's USD figures at the ECB reference rates of 2026-11-25, rounded
+  to two significant figures:
+
+  | | DKK | NOK | SEK |
+  |---|---|---|---|
+  | Laser treatment | 3,400-10,000 kr | 4,900-15,000 kr | 5,100-15,000 kr |
+  | Prescription pills | 2,700 kr+ | 3,900 kr+ | 4,100 kr+ |
+  | Podiatrist visits | 1,400 kr+ | 2,000 kr+ | 2,100 kr+ |
+  | per session · spent over | 2,000 kr · 7,500 kr | 2,800 kr · 11,000 kr | 2,900 kr · 11,000 kr |
+  | 6-pack, per pen | 75 kr | 100 kr | 100 kr |
+  | "HUNDREDS of …" | THOUSANDS of kroner | THOUSANDS of kroner | THOUSANDS of kronor |
+
+  To apply the same-figures rule to them as well, delete `CONVERTED` in the
+  build script and rebuild. No "$" or "dollar" is left in the article for any
+  other currency.
 
 - **Which rows the cart has.** `cart.tryorivelle.com/ap/products-order/<slug>`
   resolves for the one-time-purchase pages `us`, `uk`, `ca`, `il`, `de`, `eu`,
@@ -61,26 +100,6 @@ AU, NZ and other countries have no checkout of their own and keep USD.
   `de-sub`, `eu-sub`, `fr-sub`, `it-sub`, `fi-sub`, `dk-sub` (1x $23.99 /
   £18.99 / €23.99 / 179 kr). If a country's traffic is ever routed to one of
   those, its row in `PRICES` (`js/pricing.js`) needs that 1x price instead.
-- **The article's other dollar amounts switch too.** The comparison list
-  ("Laser Treatment: $500-1,500", "Prescription Pills: $400+", "Podiatrist
-  Visits: $200+"), the laser anecdote ("$280 per session. I spent over $1,100")
-  and "HUNDREDS of dollars" are the origin's own figures — nothing to read
-  them off — so they are converted at the ECB reference rates of 2026-11-25
-  (1 USD = 0.76571 GBP · 0.91449 EUR · 0.83082 CHF · 6.8352 DKK · 9.8562 NOK ·
-  10.2775 SEK) and rounded to two significant figures:
-
-  | | GBP | EUR | CHF | DKK | NOK | SEK |
-  |---|---|---|---|---|---|---|
-  | Laser treatment | £380-1,100 | 460-1,400 € | CHF 420-1,200 | 3,400-10,000 kr | 4,900-15,000 kr | 5,100-15,000 kr |
-  | Prescription pills | £310+ | 370 €+ | CHF 330+ | 2,700 kr+ | 3,900 kr+ | 4,100 kr+ |
-  | Podiatrist visits | £150+ | 180 €+ | CHF 170+ | 1,400 kr+ | 2,000 kr+ | 2,100 kr+ |
-  | per session · spent over | £220 · £840 | 260 € · 1,000 € | CHF 240 · CHF 910 | 2,000 kr · 7,500 kr | 2,800 kr · 11,000 kr | 2,900 kr · 11,000 kr |
-  | "HUNDREDS of …" | pounds | euros | Swiss francs | THOUSANDS of kroner | THOUSANDS of kroner | THOUSANDS of kronor |
-
-  The per-session figure is rounded up so that four sessions still exceed the
-  total, as on the origin. To use other figures, change the row in `PRICES`
-  (`js/pricing.js`) — or `NARRATIVE_USD` / `FX` in the build script — and
-  rebuild. No dollar figure is left in the article for any other currency.
 
 ### How the switch works (`js/pricing.js`)
 
