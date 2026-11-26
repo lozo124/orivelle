@@ -1,12 +1,13 @@
 /* ─────────────────────────────────────────────────────────────────────────
    Dynamic geo-based pricing for the Orivelle FungOpen EN landing page.
 
-   Detects the visitor's country and swaps the two product prices in the
-   article — the single pen and the per-pen price of the 6-pen bundle — to
-   the local currency, in the format the checkout itself uses.
-   Defaults to USD if detection fails or the country isn't in the table.
+   Detects the visitor's country and swaps every dollar amount in the article
+   to the local currency — the two product prices (the single pen, the per-pen
+   price of the 6-pen bundle) and the five figures of the copy (the comparison
+   list and the laser-treatment anecdote) — in the format the checkout itself
+   uses. Defaults to USD if detection fails or the country isn't in the table.
 
-   Price data read from the Orivelle checkout on 2026-11-26
+   Product prices: the Orivelle checkout, read on 2026-11-26
    (cart.tryorivelle.com/ap/products-order/<geo>…), 1x offer of the
    50 / 60 / 70 % tier that this page advertises:
 
@@ -20,20 +21,31 @@
      se                199.00 kr (400.00)   99.00 kr
      ca, il            $19.99 — USD, as us
 
+   The other figures are the origin's own copy (USD) converted at the ECB
+   reference rates of 2026-11-25 and rounded to two significant figures.
+
    ───────────────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
 
-  /* What the article shows: the 1-pen price ("less than …"), and the
-     "less than … per pen" figure of the 6-pen bundle (9.99 -> 10). */
+  /* What the article shows, per currency:
+       pen        "Orivelle Pen: less than …"
+       pen6       "6 Pen Bundle: … (less than … per pen!)"
+       laser      "Laser Treatment: …"        pills       "Prescription Pills: …"
+       podiatrist "Podiatrist Visits: …"      session     "$280 per session" (the anecdote)
+       total      "I spent over $1,100"       wasted      "HUNDREDS of dollars"
+     The amounts are plain text, exactly as on the origin — no wrapper elements,
+     so the USD page has the origin's DOM. index.html only carries markers:
+       data-next-price="key"  on the element whose next sibling text node holds the amount
+       data-prices="key key"  on an element whose own text nodes hold them */
   var PRICES = {
-    USD: { pen: '$19.99',    pen6: '10$' },
-    GBP: { pen: '£16.95',    pen6: '£9' },
-    EUR: { pen: '19.99 €',   pen6: '10 €' },
-    CHF: { pen: 'CHF 19.99', pen6: 'CHF 10' },
-    DKK: { pen: '149.00 kr', pen6: '75 kr' },
-    NOK: { pen: '199.00 kr', pen6: '100 kr' },
-    SEK: { pen: '199.00 kr', pen6: '100 kr' }
+    USD: { pen: '$19.99', pen6: '10$', laser: '$500-1,500', pills: '$400+', podiatrist: '$200+', session: '$280', total: '$1,100', wasted: 'HUNDREDS of dollars' },
+    GBP: { pen: '£16.95', pen6: '£9', laser: '£380-1,100', pills: '£310+', podiatrist: '£150+', session: '£220', total: '£840', wasted: 'HUNDREDS of pounds' },
+    EUR: { pen: '19.99 €', pen6: '10 €', laser: '460-1,400 €', pills: '370 €+', podiatrist: '180 €+', session: '260 €', total: '1,000 €', wasted: 'HUNDREDS of euros' },
+    CHF: { pen: 'CHF 19.99', pen6: 'CHF 10', laser: 'CHF 420-1,200', pills: 'CHF 330+', podiatrist: 'CHF 170+', session: 'CHF 240', total: 'CHF 910', wasted: 'HUNDREDS of Swiss francs' },
+    DKK: { pen: '149.00 kr', pen6: '75 kr', laser: '3,400-10,000 kr', pills: '2,700 kr+', podiatrist: '1,400 kr+', session: '2,000 kr', total: '7,500 kr', wasted: 'THOUSANDS of kroner' },
+    NOK: { pen: '199.00 kr', pen6: '100 kr', laser: '4,900-15,000 kr', pills: '3,900 kr+', podiatrist: '2,000 kr+', session: '2,800 kr', total: '11,000 kr', wasted: 'THOUSANDS of kroner' },
+    SEK: { pen: '199.00 kr', pen6: '100 kr', laser: '5,100-15,000 kr', pills: '4,100 kr+', podiatrist: '2,100 kr+', session: '2,900 kr', total: '11,000 kr', wasted: 'THOUSANDS of kronor' },
   };
 
   var DEFAULT = 'USD';
@@ -48,15 +60,25 @@
     LU: 'EUR', LV: 'EUR', MT: 'EUR', NL: 'EUR', PT: 'EUR', SI: 'EUR', SK: 'EUR'
   };
 
+  /* Replaces the USD figure with the row's, inside one text node. */
+  function swap(node, key, p) {
+    var usd = PRICES.USD[key];
+    if (node && node.nodeType === 3 && p[key] !== usd && node.data.indexOf(usd) !== -1) {
+      node.data = node.data.split(usd).join(p[key]);
+    }
+  }
+
   function applyPrices(country) {
     var code = CURRENCY_BY_COUNTRY[country] || DEFAULT;
     var p = PRICES[code];
 
-    document.querySelectorAll('[data-price="pen"]').forEach(function (el) {
-      el.textContent = p.pen;
+    document.querySelectorAll('[data-next-price]').forEach(function (el) {
+      swap(el.nextSibling, el.getAttribute('data-next-price'), p);
     });
-    document.querySelectorAll('[data-price="pen6"]').forEach(function (el) {
-      el.textContent = p.pen6;
+    document.querySelectorAll('[data-prices]').forEach(function (el) {
+      el.getAttribute('data-prices').split(' ').forEach(function (key) {
+        for (var n = el.firstChild; n; n = n.nextSibling) swap(n, key, p);
+      });
     });
 
     /* Which row is on the page — handy when checking a live visitor. */

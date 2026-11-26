@@ -128,7 +128,7 @@
 <p><strong>Drugstore antifungal creams</strong> - Canesten, Daktarin, Lamisil cream - used it religiously every night. The label said "results in 4 weeks." For me, the results were: absolutely nothing.</p>
 <p><strong>Listerine soaks</strong> - Another internet "miracle." 2 months of this. All I got out of it was blue feet and a bathroom that smelled like a dentist's office.</p>
 <p><strong>Baking soda paste.</strong> Three weeks in I had irritated skin, no improvement, and I was waking up with baking soda in my sheets.</p>
-<p><strong>Laser treatment</strong> at a private clinic in town. $280 per session. I spent over $1,100. The fungus cleared by about 60% after the full course. Six months later, I was back to where I started.</p>
+<p data-prices="session total"><strong>Laser treatment</strong> at a private clinic in town. $280 per session. I spent over $1,100. The fungus cleared by about 60% after the full course. Six months later, I was back to where I started.</p>
 <p><strong>Prescription nail lacquer</strong> you paint it on every day for up to 48 weeks. I lasted 8 months. The fungus retreated for about 6 weeks somewhere in the middle. Then it came back.</p>
 <div class="alert alert-info text-center frank frank-with-cta">
 <p class="m-0 f-16 fw-bold lh-base fst-italic"><strong>After realizing that the latest attempt had failed as well, I finally understood that the doctor was only interested in making money off me, not in actually curing my foot. I was so devastated that I even began to harbor antisocial thoughts.</strong></p>
@@ -208,7 +208,7 @@
 <p>Do this twice daily. Most people see results in 7-14 days.</p>
 <p>No filing. No soaking. No mess.</p>
 <h2 class="mt-4 fw-bold">Compare the Cost: Orivelle vs. Traditional Treatments</h2>
-<p><strong>Laser Treatment:</strong> $500-1,500 (often not covered by insurance) <br /><strong>Prescription Pills:</strong> $400+ for 3-month supply (plus liver tests) <br /><strong>Podiatrist Visits:</strong> $200+ per visit (multiple visits needed) <br /><strong>Orivelle Pen:</strong> less than <span data-price="pen">$19.99</span> (lasts 30+ days)</p>
+<p><strong data-next-price="laser">Laser Treatment:</strong> $500-1,500 (often not covered by insurance) <br /><strong data-next-price="pills">Prescription Pills:</strong> $400+ for 3-month supply (plus liver tests) <br /><strong data-next-price="podiatrist">Podiatrist Visits:</strong> $200+ per visit (multiple visits needed) <br /><strong data-next-price="pen">Orivelle Pen:</strong> less than $19.99 (lasts 30+ days)</p>
 <p>Plus, Orivelle comes with a 30-day money-back guarantee. If you don’t see improvement, get a full refund. No questions asked.</p>
 <div class="bg-blue-50 p-3 mb-4">
 <p class="f-12 m-0 fw-bold pe-1">Margaret K.</p>
@@ -287,14 +287,14 @@
 <h2 class="mt-4 fw-bold">Special Offer Almost Over: Save Up to 70%</h2>
 <div class="mb-3"><img class="img-fluid d-block w-sm-70 w-md-40 mx-auto" src="media/images/ori-product-70.jpg" alt="" border="0" /></div>
 <p><b>As part of their online awareness campaign, Orivelle is offering our readers an exclusive discount:</b></p>
-<p><strong>1 Pen </strong>→ (Save 50%) <br /><strong>3 Pen Bundle</strong> → (Save 60%) ← <span style="color: #339966;">BEST VALUE</span> <br /><strong>6 Pen Bundle:</strong> → Save 70% (less than <span data-price="pen6">10$</span> per pen!)</p>
+<p><strong>1 Pen </strong>→ (Save 50%) <br /><strong>3 Pen Bundle</strong> → (Save 60%) ← <span style="color: #339966;">BEST VALUE</span> <br /><strong data-next-price="pen6">6 Pen Bundle:</strong> → Save 70% (less than 10$ per pen!)</p>
 <p>All orders include:</p>
 <p>✓ FREE Shipping (arrives in 2-3 days) <br />✓ 30-Day Money-Back Guarantee <br />✓ Nail Care Guide: “Clear Nails in 30 Days”</p>
 <div class="my-3"><a class="f-14 w-100 text-center mb-4 bg-green-2 text-white rounded d-inline-flex fw-bold justify-content-center align-items-center p-3 text-decoration-none shadow-green" href="https://track.healthdeepinsight.com/click" rel="nofollow noreferrer noopener"> Claim My 70% Discount & Order Now → </a></div>
 <div class="bg-blue-50 p-3 mb-4">
 <p class="f-12 m-0 fw-bold pe-1">Linda S.</p>
 <p class="my-2 f-1 green"><img src="media/images/stars.svg" alt="Author" width="100" class="pe-1" />✓ Verified Buyer</p>
-<p class="fst-italic f-12">“Don’t think twice! I wasted YEARS and HUNDREDS of dollars on treatments that didn’t work. Orivelle helped clear my nails in 8 weeks. I’m 72 and wearing open-toed shoes for the first time since my 50s!”</p>
+<p class="fst-italic f-12" data-prices="wasted">“Don’t think twice! I wasted YEARS and HUNDREDS of dollars on treatments that didn’t work. Orivelle helped clear my nails in 8 weeks. I’m 72 and wearing open-toed shoes for the first time since my 50s!”</p>
 </div>
 <h2 class="mt-4 fw-bold">Reader Comments (127)</h2>
 <div class="bg-gray p-3 rounded mb-4">
@@ -396,7 +396,15 @@
 </div>
 <!-- Bottom Line -->
 <div class="text-center mt-5">
-<p class="mb-3 small">©2026 betterfootcare.org</p>
+<p class="mb-3 small">©<span id="copyYear">2026</span> <span id="copySite">Orivelle</span></p>
+<script>
+  // "©<year> <site>" — the current year and this page's own domain.
+  (function () {
+    var year = document.getElementById("copyYear"), site = document.getElementById("copySite");
+    if (year) year.textContent = new Date().getFullYear();
+    if (site && location.hostname && !site.hasAttribute('data-fixed')) site.textContent = location.hostname;
+  })();
+</script>
 <div class="d-flex justify-content-center align-items-center gap-3"><img src="media/images/ico-cards.svg" height="24" /></div>
 </div>
 </div>    </footer>

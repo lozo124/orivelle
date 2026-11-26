@@ -61,17 +61,41 @@ AU, NZ and other countries have no checkout of their own and keep USD.
   `de-sub`, `eu-sub`, `fr-sub`, `it-sub`, `fi-sub`, `dk-sub` (1x $23.99 /
   £18.99 / €23.99 / 179 kr). If a country's traffic is ever routed to one of
   those, its row in `PRICES` (`js/pricing.js`) needs that 1x price instead.
-- **Only the product prices switch.** The dollar figures in the story (laser
-  treatment, pills, podiatrist visits) are the origin's copy and stay as they
-  are in every currency.
+- **The article's other dollar amounts switch too.** The comparison list
+  ("Laser Treatment: $500-1,500", "Prescription Pills: $400+", "Podiatrist
+  Visits: $200+"), the laser anecdote ("$280 per session. I spent over $1,100")
+  and "HUNDREDS of dollars" are the origin's own figures — nothing to read
+  them off — so they are converted at the ECB reference rates of 2026-11-25
+  (1 USD = 0.76571 GBP · 0.91449 EUR · 0.83082 CHF · 6.8352 DKK · 9.8562 NOK ·
+  10.2775 SEK) and rounded to two significant figures:
+
+  | | GBP | EUR | CHF | DKK | NOK | SEK |
+  |---|---|---|---|---|---|---|
+  | Laser treatment | £380-1,100 | 460-1,400 € | CHF 420-1,200 | 3,400-10,000 kr | 4,900-15,000 kr | 5,100-15,000 kr |
+  | Prescription pills | £310+ | 370 €+ | CHF 330+ | 2,700 kr+ | 3,900 kr+ | 4,100 kr+ |
+  | Podiatrist visits | £150+ | 180 €+ | CHF 170+ | 1,400 kr+ | 2,000 kr+ | 2,100 kr+ |
+  | per session · spent over | £220 · £840 | 260 € · 1,000 € | CHF 240 · CHF 910 | 2,000 kr · 7,500 kr | 2,800 kr · 11,000 kr | 2,900 kr · 11,000 kr |
+  | "HUNDREDS of …" | pounds | euros | Swiss francs | THOUSANDS of kroner | THOUSANDS of kroner | THOUSANDS of kronor |
+
+  The per-session figure is rounded up so that four sessions still exceed the
+  total, as on the origin. To use other figures, change the row in `PRICES`
+  (`js/pricing.js`) — or `NARRATIVE_USD` / `FX` in the build script — and
+  rebuild. No dollar figure is left in the article for any other currency.
 
 ### How the switch works (`js/pricing.js`)
 
 Same route as the bluelume landers: the country is looked up on load and the
-two `<span data-price="pen|pen6">` elements get that country's text; anything
-not in the table, a failed lookup or one that takes longer than 2 s falls back
-to the USD text that is also in the HTML (so the page is never blank). The
-applied row is mirrored on `<html data-geo="…" data-currency="…">`.
+article's eight amounts get that country's text; anything not in the table, a
+failed lookup or one that takes longer than 2 s falls back to the USD text
+that is also in the HTML (so the page is never blank). The applied row is
+mirrored on `<html data-geo="…" data-currency="…">`.
+
+The amounts stay plain text, exactly as on the origin — no wrapper elements,
+so the USD page is the origin's DOM and renders the same to the pixel. The
+markers are attributes: `data-next-price="key"` on the element whose next
+sibling text node holds the amount (`laser`, `pills`, `podiatrist`, `pen`,
+`pen6`), `data-prices="key key"` on an element whose own text nodes hold them
+(`session total`, `wasted`). In the USD row the script changes nothing.
 
 Lookups, first answer wins: the page's own `/cdn-cgi/trace` (instant behind
 Cloudflare) → `https://www.cloudflare.com/cdn-cgi/trace` (Cloudflare's public
@@ -92,9 +116,16 @@ copy, CORS-enabled; added because `ipwho.is` answers 429 from shared IPs) →
   outbrain / smartnews stubs). **MaxConv base code** on
   `track.healthdeepinsight.com` added in `<head>`; MaxConv then appends
   `mc_attr` / `mc_tid` to the track links itself.
-- **Prices** geo-swapped as above (USD by default, as on the origin).
+- **Prices** geo-swapped as above (USD by default, as on the origin): the
+  article's eight dollar amounts, replaced in place (markers only, no extra
+  elements — see "How the switch works").
 - **Date**: "LIMITED Discounted Supply AVAILABLE as of: 10.08.2026" (the day
   the origin was published) renders today, same DD.MM.YYYY format.
+- **Footer copyright**: "©2026 betterfootcare.org" (the origin publisher's
+  domain) → the current year and the domain the page is served from, taken
+  from `location.hostname` at run time ("Orivelle" when there is none, e.g.
+  opened from disk). For a fixed name instead, put it in `#copySite` and give
+  that span a `data-fixed` attribute — the script then leaves it alone.
 - **No bottom floating CTA** — per instruction for this page. The origin has
   none; the page's own in-flow buttons are all kept.
 - **Third-party files are served locally** instead of cdnjs / Google Fonts.
@@ -107,7 +138,10 @@ copy, CORS-enabled; added because `ipwho.is` answers 429 from shared IPs) →
     `.png` name on the origin — kept under the same names;
   - `<meta name="robots" content="nofollow, noindex">` and
     `<meta name="referrer" content="no-referrer">`;
-  - the hidden first `<header class="… none">`.
+  - the hidden first `<header class="… none">`;
+  - the other US flavour of the origin's copy: the "better FOOTCARE" logo
+    (an image), the footer phone line "US +1 (659) 224-2131", the Chicago
+    podiatrist and the California expert.
 
 ## The discount wheel (origin behaviour, unchanged)
 
@@ -124,7 +158,8 @@ out and scrolls to that offer box. The cursor accepts one spin only.
 - **Desktop 1440, tablet 768, mobile 390**: page height, document mode and
   every rendered element's box / font / colours identical to the origin
   (365 of 367 elements exactly equal; the other 2 are the line boxes around
-  the date, whose width depends on the digits shown).
+  the date, whose width depends on the digits shown); in the USD row the
+  article's text is identical to the origin, slot for slot.
 - **Pixel comparison, desktop and mobile, whole page** (16 483 px / 15 895 px):
   the only differing pixels are inside the two autoplaying videos; the pop-up
   state is pixel-identical.
@@ -133,7 +168,8 @@ out and scrolls to that offer box. The cursor accepts one spin only.
   states at +0.4 s / +3.6 s / +8.1 s / +10.7 s / +11.6 s, pop-up geometry and
   texts, OK → offer box, page bottom, 21 CTA clicks not intercepted.
 - **Prices**: all rows rendered via `?geo=…` (US, CA, GB, IE, DE, CH, DK, NO,
-  SE, AU, unknown → USD).
+  SE, AU, unknown → USD); for every non-USD row no "$" or "dollar" is left in
+  the article, and nothing overflows at 390 / 360 / 320 px.
 - Console on a local test server: one expected 404 (`/cdn-cgi/trace` is not
   served off Cloudflare). MaxConv's `visit/log` call is CORS-blocked from a
   `127.0.0.1` test origin — the tracker's behaviour, not the page's.
